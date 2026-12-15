@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+﻿import { useCallback, useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
-import { GALLERY_CATEGORIES, GALLERY_ITEMS } from '../data/gymData';
+import { GALLERY_CATEGORIES, GALLERY_ITEMS } from '../../../data/gymData';
 
 /**
  * Filterable photo gallery with an accessible full-screen lightbox modal.
@@ -83,12 +83,12 @@ export default function Gallery() {
           ))}
         </div>
 
-        <div className="gallery-grid">
+        <div className="gallery-grid reveal">
           {filteredItems.map((item, idx) => (
             <button
               key={item.id}
               type="button"
-              className="gallery-item reveal"
+              className="gallery-item"
               onClick={() => setSelectedIndex(idx)}
               aria-label={`Open ${item.title} in larger view`}
             >
@@ -171,3 +171,4 @@ export default function Gallery() {
     </section>
   );
 }
+

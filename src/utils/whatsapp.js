@@ -13,11 +13,7 @@ export function buildWhatsAppUrl(phoneDigits, message) {
 }
 
 /**
- * Builds a pre-filled WhatsApp enquiry message for a membership plan.
- *
- * @param {string} gymName - Name of the gym.
- * @param {{ name: string, duration: string, price: string }} plan - Membership plan object.
- * @returns {string} Pre-filled enquiry text.
+ * Builds a pre-filled WhatsApp enquiry message for a membership plan (Iron Edge Fitness demo).
  */
 export function buildPlanEnquiryMessage(gymName, plan) {
   return (
@@ -27,15 +23,34 @@ export function buildPlanEnquiryMessage(gymName, plan) {
 }
 
 /**
- * Builds a pre-filled WhatsApp enquiry message for a specific training program.
- *
- * @param {string} gymName - Name of the gym.
- * @param {string} programTitle - Title of the training program.
- * @returns {string} Pre-filled enquiry text.
+ * Builds a pre-filled WhatsApp enquiry message for a specific training program (Iron Edge Fitness demo).
  */
 export function buildProgramEnquiryMessage(gymName, programTitle) {
   return (
     `Hello ${gymName} team! I am interested in your ${programTitle} program. ` +
     `Could you share consultation slots and coaching details?`
   );
+}
+
+/**
+ * Builds a pre-filled WhatsApp enquiry message from the WebForge Studio contact form.
+ */
+export function buildAgencyEnquiryMessage(brandName, { name, phone, businessName, businessType, packageInterest, requirements }) {
+  const lines = [
+    `Hello ${brandName}! I would like a free website consultation.`,
+    `Name: ${name}`,
+    `Phone: ${phone}`,
+  ];
+  if (businessName) lines.push(`Business Name: ${businessName}`);
+  if (businessType) lines.push(`Business Type: ${businessType}`);
+  if (packageInterest) lines.push(`Package Interest: ${packageInterest}`);
+  if (requirements) lines.push(`Project Requirements: ${requirements}`);
+  return lines.join('\n');
+}
+
+/**
+ * Builds a pre-filled WhatsApp enquiry message for any demo concept business.
+ */
+export function buildDemoEnquiryMessage(businessName, topic) {
+  return `Hello ${businessName} team! I would like to enquire about ${topic}. Please share more details.`;
 }

@@ -1,6 +1,6 @@
-import { Dumbbell, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { NAV_LINKS, SITE_CONFIG } from '../data/gymData';
-import { buildWhatsAppUrl } from '../utils/whatsapp';
+﻿import { Dumbbell, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { NAV_LINKS, SITE_CONFIG } from '../../../data/gymData';
+import { buildWhatsAppUrl } from '../../../utils/whatsapp';
 
 /**
  * Site footer with brand mark, quick navigation, placeholder contact info, social links, and copyright.
@@ -114,3 +114,4 @@ export default function Footer() {
     </footer>
   );
 }
+

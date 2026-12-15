@@ -1,6 +1,6 @@
-import { CheckCircle2, Compass, ShieldCheck, Target } from 'lucide-react';
-import aboutGymImg from '../assets/images/about-gym.jpg';
-import { ABOUT_CONTENT } from '../data/gymData';
+﻿import { CheckCircle2, Compass, ShieldCheck, Target } from 'lucide-react';
+import aboutGymImg from '../../../assets/images/about-gym.jpg';
+import { ABOUT_CONTENT } from '../../../data/gymData';
 
 /**
  * About Us section presenting club introduction, mission, vision, and key differentiators.
@@ -73,3 +73,4 @@ export default function About() {
     </section>
   );
 }
+

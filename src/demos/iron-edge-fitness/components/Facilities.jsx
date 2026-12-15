@@ -1,4 +1,4 @@
-import { FACILITIES } from '../data/gymData';
+﻿import { FACILITIES } from '../../../data/gymData';
 
 /**
  * Facilities showcase rendering all 12 gym zones and amenities as visual image cards.
@@ -46,3 +46,4 @@ export default function Facilities() {
     </section>
   );
 }
+

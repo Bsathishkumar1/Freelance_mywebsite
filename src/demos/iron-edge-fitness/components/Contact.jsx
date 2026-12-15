@@ -1,6 +1,6 @@
-import { Clock, ExternalLink, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { SITE_CONFIG } from '../data/gymData';
-import { buildWhatsAppUrl } from '../utils/whatsapp';
+﻿import { Clock, ExternalLink, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { SITE_CONFIG } from '../../../data/gymData';
+import { buildWhatsAppUrl } from '../../../utils/whatsapp';
 
 /**
  * Contact section with placeholder club details, hours, Google Maps placeholder, and WhatsApp CTA.
@@ -35,7 +35,7 @@ export default function Contact() {
                 <div>
                   <p className="contact-card__label">Gym Address</p>
                   <p className="contact-card__value">{SITE_CONFIG.address}</p>
-                  <p className="contact-card__sub">Placeholder address — update before launch</p>
+                  <p className="contact-card__sub">Placeholder address â€” update before launch</p>
                 </div>
               </div>
 
@@ -51,7 +51,7 @@ export default function Contact() {
                   >
                     {SITE_CONFIG.phoneDisplay}
                   </a>
-                  <p className="contact-card__sub">Placeholder phone — update before launch</p>
+                  <p className="contact-card__sub">Placeholder phone â€” update before launch</p>
                 </div>
               </div>
 
@@ -67,7 +67,7 @@ export default function Contact() {
                   >
                     {SITE_CONFIG.email}
                   </a>
-                  <p className="contact-card__sub">Placeholder email — update before launch</p>
+                  <p className="contact-card__sub">Placeholder email â€” update before launch</p>
                 </div>
               </div>
 
@@ -130,3 +130,4 @@ export default function Contact() {
     </section>
   );
 }
+

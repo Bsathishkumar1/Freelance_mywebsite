@@ -1,6 +1,6 @@
-import { Check, Info, MessageCircle, Sparkles } from 'lucide-react';
-import { MEMBERSHIP_PLANS, SITE_CONFIG } from '../data/gymData';
-import { buildPlanEnquiryMessage, buildWhatsAppUrl } from '../utils/whatsapp';
+﻿import { Check, Info, MessageCircle, Sparkles } from 'lucide-react';
+import { MEMBERSHIP_PLANS, SITE_CONFIG } from '../../../data/gymData';
+import { buildPlanEnquiryMessage, buildWhatsAppUrl } from '../../../utils/whatsapp';
 
 /**
  * Membership & Pricing section featuring four configurable plans with direct WhatsApp links.
@@ -87,3 +87,4 @@ export default function Membership() {
     </section>
   );
 }
+

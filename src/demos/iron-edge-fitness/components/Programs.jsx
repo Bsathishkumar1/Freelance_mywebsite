@@ -1,6 +1,6 @@
-import { ArrowUpRight, MessageCircle } from 'lucide-react';
-import { PROGRAMS, SITE_CONFIG } from '../data/gymData';
-import { buildProgramEnquiryMessage, buildWhatsAppUrl } from '../utils/whatsapp';
+﻿import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import { PROGRAMS, SITE_CONFIG } from '../../../data/gymData';
+import { buildProgramEnquiryMessage, buildWhatsAppUrl } from '../../../utils/whatsapp';
 
 /**
  * Training Programs section showcasing six structured fitness tracks.
@@ -59,3 +59,4 @@ export default function Programs() {
     </section>
   );
 }
+

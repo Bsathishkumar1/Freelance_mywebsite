@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { ArrowRight, Dumbbell, Menu, X } from 'lucide-react';
-import { NAV_LINKS, SITE_CONFIG } from '../data/gymData';
+import { NAV_LINKS, SITE_CONFIG } from '../../../data/gymData';
 
 /**
  * Sticky top navigation bar with active section tracking and mobile drawer.
@@ -116,7 +116,7 @@ export default function Navbar() {
             onClick={handleNavClick}
             tabIndex={menuOpen ? 0 : -1}
           >
-            Join Now — From {SITE_CONFIG.startingPrice}
+            Join Now â€” From {SITE_CONFIG.startingPrice}
             <ArrowRight size={18} />
           </a>
         </div>
@@ -124,3 +124,4 @@ export default function Navbar() {
     </>
   );
 }
+

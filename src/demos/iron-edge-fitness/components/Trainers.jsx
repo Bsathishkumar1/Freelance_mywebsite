@@ -1,5 +1,5 @@
-import { Award } from 'lucide-react';
-import { TRAINERS } from '../data/gymData';
+﻿import { Award } from 'lucide-react';
+import { TRAINERS } from '../../../data/gymData';
 
 /**
  * Trainers section presenting sample coach profiles ready for owner customization.
@@ -57,3 +57,4 @@ export default function Trainers() {
     </section>
   );
 }
+

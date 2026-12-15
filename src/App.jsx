@@ -1,75 +1,47 @@
-import { useEffect } from 'react';
-import { MessageCircle } from 'lucide-react';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Facilities from './components/Facilities';
-import Membership from './components/Membership';
-import Programs from './components/Programs';
-import Trainers from './components/Trainers';
-import Gallery from './components/Gallery';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import { SITE_CONFIG } from './data/gymData';
-import { buildWhatsAppUrl } from './utils/whatsapp';
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import ScrollToTop from './components/common/ScrollToTop';
+import HomePage from './pages/HomePage';
+
+const IronEdgeDemo = lazy(() => import('./demos/iron-edge-fitness/IronEdgeDemo'));
+const MediCareDemo = lazy(() => import('./demos/medicare-pharmacy/MediCareDemo'));
+const TimberCraftDemo = lazy(() => import('./demos/timbercraft-interiors/TimberCraftDemo'));
+const SpaceCraftDemo = lazy(() => import('./demos/spacecraft-interiors/SpaceCraftDemo'));
+const UrbanBitesDemo = lazy(() => import('./demos/urban-bites/UrbanBitesDemo'));
+const TrendZoneDemo = lazy(() => import('./demos/trendzone-retail/TrendZoneDemo'));
+
+function DemoLoadingFallback() {
+  return (
+    <div className="min-h-screen bg-[#040714] text-white flex items-center justify-center">
+      <div className="flex flex-col items-center gap-3">
+        <div className="w-9 h-9 rounded-full border-2 border-cyan-400 border-t-transparent animate-spin" />
+        <p className="text-xs uppercase tracking-widest text-slate-400 font-semibold">
+          Loading Live Demo...
+        </p>
+      </div>
+    </div>
+  );
+}
 
 /**
- * Root application component assembling all IRON EDGE FITNESS sections and scroll reveal observer.
+ * Root router connecting WEBFORGE STUDIO portfolio homepage and all 6 lazy-loaded industry demos.
  */
 export default function App() {
-  useEffect(() => {
-    const elements = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) {
-      elements.forEach((el) => el.classList.add('reveal--visible'));
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('reveal--visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
-  const floatingWaUrl = buildWhatsAppUrl(
-    SITE_CONFIG.whatsappNumber,
-    `Hello ${SITE_CONFIG.gymName}! I would like to enquire about gym membership plans.`
-  );
-
   return (
-    <>
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Facilities />
-        <Membership />
-        <Programs />
-        <Trainers />
-        <Gallery />
-        <Contact />
-      </main>
-      <Footer />
-
-      <a
-        href={floatingWaUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="floating-wa"
-        aria-label="Chat on WhatsApp"
-      >
-        <MessageCircle size={20} aria-hidden="true" />
-        <span className="floating-wa__label">WhatsApp Enquiry</span>
-      </a>
-    </>
+    <BrowserRouter>
+      <ScrollToTop />
+      <Suspense fallback={<DemoLoadingFallback />}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/demos/iron-edge-fitness" element={<IronEdgeDemo />} />
+          <Route path="/demos/medicare-pharmacy" element={<MediCareDemo />} />
+          <Route path="/demos/timbercraft-interiors" element={<TimberCraftDemo />} />
+          <Route path="/demos/spacecraft-interiors" element={<SpaceCraftDemo />} />
+          <Route path="/demos/urban-bites" element={<UrbanBitesDemo />} />
+          <Route path="/demos/trendzone" element={<TrendZoneDemo />} />
+          <Route path="*" element={<HomePage />} />
+        </Routes>
+      </Suspense>
+    </BrowserRouter>
   );
 }

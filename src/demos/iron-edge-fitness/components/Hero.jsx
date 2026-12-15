@@ -1,6 +1,6 @@
-import { ArrowRight, Compass, Flame } from 'lucide-react';
-import heroGymImg from '../assets/images/hero-gym.jpg';
-import { HERO_STATS, SITE_CONFIG } from '../data/gymData';
+﻿import { ArrowRight, Compass, Flame } from 'lucide-react';
+import heroGymImg from '../../../assets/images/hero-gym.jpg';
+import { HERO_STATS, SITE_CONFIG } from '../../../data/gymData';
 
 /**
  * Full-bleed hero section introducing IRON EDGE FITNESS, starting price, and primary CTAs.
@@ -62,3 +62,4 @@ export default function Hero() {
     </section>
   );
 }
+
